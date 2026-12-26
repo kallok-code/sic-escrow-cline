@@ -1,0 +1,62 @@
+initialize -> {"name": "sic-escrow", "version": "0.3.0"}
+tools/list -> ['sic_config', 'sic_quote', 'sic_post_task', 'sic_assign_worker', 'sic_resolve', 'sic_claim', 'sic_submit', 'sic_accept', 'sic_dispute', 'sic_refund', 'sic_cancel', 'sic_finalize', 'sic_read_task', 'sic_preview_resolve', 'sic_list_tasks']
+  - sic_config | Read SIC escrow configuration: chain, USDC, fee in bps, per-task cap, TVL cap, pause flag, and wheth
+  - sic_quote | Quote the protocol fee and worker net for a new task at the current fee rate. Pass amount as a posit
+  - sic_post_task | Lock USDC in a new SIC task. Pass amount as a positive integer in base units, or amountUsdc as a dec
+  - sic_assign_worker | Assign a specific worker to an open task. Only the poster can do this, and only while the task is st
+  - sic_resolve | Resolve a disputed task. Only the arbiter can do this. workerShareBps is the worker's share in basis
+  - sic_claim | Claim an open task as the connected signer. The poster cannot claim their own task. Dry-run unless S
+  - sic_submit | Submit a result for a task the signer has claimed. result is UTF-8 text, or a 0x-prefixed 32-byte ha
+  - sic_accept | Poster accepts a submission. Pays the worker the escrowed amount minus the snapshotted fee, and pays
+  - sic_dispute | Poster or worker opens a dispute during the review window. reason is UTF-8 text or a 0x bytes32 hash
+  - sic_refund | After the deadline, return the full escrow to the poster if the task is still open or assigned and n
+  - sic_cancel | Poster cancels an unclaimed open task and receives the full amount back. Charges no fee. Dry-run unl
+  - sic_finalize | After the review window, pay a submitted task like accept. Permissionless. Dry-run unless SIC_MCP_AL
+  - sic_read_task | Read one task. Amounts are base units. status is the on-chain lifecycle name. deadline, postedAt, an
+  - sic_preview_resolve | Preview a dispute split: what the worker gross/net, protocol fee, and poster refund would be if the 
+  - sic_list_tasks | List every task id from 1 to nextTaskId-1. Amounts are base units. Suitable for the capped launch (a
+tools/call sic_list_tasks -> 2853 chars
+[
+  {
+    "id": "1",
+    "status": "Accepted",
+    "amount": "0",
+    "amountUsdc": "0.000000",
+    "poster": "0xBFCa846b085C94C490488d036735ce903da2FaAa",
+    "worker": "0xBeA03Ee7f9FbeA92B5443F3DEedeC2FB7E0c4615",
+    "deadlineUnixSeconds": "1796374112"
+  },
+  {
+    "id": "2",
+    "status": "Accepted",
+    "amount": "0",
+    "amountUsdc": "0.000000",
+    "poster": "0xBFCa846b085C94C490488d036735ce903da2FaAa",
+    "worker": "0x93Be7f04DE2FD79379F910f598D13e16E5d8e867",
+    "deadlineUnixSeconds": "1797694408"
+  },
+  {
+    "id": "3",
+    "status": "Accepted",
+    "amount": "0",
+    "amountUsdc": "0.000000",
+    "poster": "0xBFCa846b085C94C490488d036735ce903da2FaAa",
+    "worker": "0x1088eB47B6FB18160c68BE204C1e628c3fD4e8F1",
+    "deadlineUnixSeconds": "1797694408"
+  },
+  {
+    "id": "4",
+    "status": "Accepted",
+    "amount": "0",
+    "amountUsdc": "0.000000",
+    "poster": "0xBFCa846b085C94C490488d036735ce903da2FaAa",
+    "worker": "0x1088eB47B6FB18160c68BE204C1e628c3fD4e8F1",
+    "deadlineUnixSeconds": "1797694408"
+  },
+  {
+    "id": "5",
+    "status": "Accepted",
+    "amount": "0",
+    "amountUsdc": "0.000000",
+    "poster": "0x3Bd3110DF4e6Ee93172db22D5621332BAA2a0710",
+    "wor
